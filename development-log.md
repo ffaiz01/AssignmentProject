@@ -13,3 +13,14 @@
 - **Assistance:** Claude Code (Anthropic) was used to generate the initial
   project structure, health endpoint, test and documentation drafts.
 
+## Milestone 2: Application development
+
+- **Date:** 2026-12-14
+- **Work completed:** Data models, registration and login, JWT protection, posts,
+  reactions, comments, expiry and most-active ranking.
+- **Key decisions:** Status is calculated per request, so no background job is
+  needed. A unique constraint with an upsert keeps one reaction per user and
+  post. Timestamps are stored in UTC because SQLite does not keep timezones.
+- **Commits:** to be added after the push.
+- **Sources:** Teaching repository Weeks 3, 4 and 6; assignment brief.
+- **Assistance:** Claude Code (Anthropic) was used to generate the application code.
