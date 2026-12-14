@@ -6,6 +6,7 @@ from pydantic import (
     AfterValidator,
     AwareDatetime,
     BaseModel,
+    BeforeValidator,
     ConfigDict,
     EmailStr,
     Field,
@@ -30,6 +31,15 @@ class ReactionValue(str, Enum):
     DISLIKE = "dislike"
 
 
+def _reject_unix_time(value: object) -> object:
+    # Pydantic would read a bare number as Unix time, which states no timezone.
+    if isinstance(value, datetime):
+        return value
+    if not isinstance(value, str) or value.strip().lstrip("+-").replace(".", "", 1).isdigit():
+        raise ValueError("timestamp must be ISO 8601 text with a timezone")
+    return value
+
+
 def _to_utc(value: datetime) -> datetime:
     try:
         return value.astimezone(timezone.utc)
@@ -40,7 +50,9 @@ def _to_utc(value: datetime) -> datetime:
 Email = Annotated[EmailStr, AfterValidator(str.lower)]
 Title = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=200)]
 Text = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=10_000)]
-UTCTimestamp = Annotated[AwareDatetime, AfterValidator(_to_utc)]
+UTCTimestamp = Annotated[
+    AwareDatetime, BeforeValidator(_reject_unix_time), AfterValidator(_to_utc)
+]
 
 
 class UserCreate(BaseModel):

@@ -24,3 +24,14 @@
 - **Commits:** to be added after the push.
 - **Sources:** Teaching repository Weeks 3, 4 and 6; assignment brief.
 - **Assistance:** Claude Code (Anthropic) was used to generate the application code.
+
+## Milestone 3: Automated testing
+
+- **Date:** 2026-12-14
+- **Work completed:** 31 unit tests and 141 API tests, all passing. They cover
+  TC01 to TC20 and the additional cases; see [docs/test-matrix.md](docs/test-matrix.md)
+  and [docs/pytest-output.txt](docs/pytest-output.txt).
+- **Problem found:** A bare Unix number was accepted as an expiry time although
+  it states no timezone. The app now rejects it with 422.
+- **Not tested:** simultaneous requests and maximum text lengths.
+- **Assistance:** Claude Code (Anthropic) was used to generate the tests and the fix.
