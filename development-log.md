@@ -7,9 +7,9 @@
   configuration, README and a health endpoint with one test.
 - **Key decision:** An application factory (`create_app`) separates building the
   app from running it, so tests can create their own instance.
-- **Commits:** to be added after the first push.
 - **Sources:** Cloud Computing teaching repository (warestack/cc), Week 3
   testing activity and Week 4 authentication project (dependency versions).
+- **Commits:** [62eb6c7](https://github.com/ffaiz01/AssignmentProject/commit/62eb6c7)
 - **Assistance:** Claude Code (Anthropic) was used to generate the initial
   project structure, health endpoint, test and documentation drafts.
 
@@ -21,8 +21,8 @@
 - **Key decisions:** Status is calculated per request, so no background job is
   needed. A unique constraint with an upsert keeps one reaction per user and
   post. Timestamps are stored in UTC because SQLite does not keep timezones.
-- **Commits:** to be added after the push.
 - **Sources:** Teaching repository Weeks 3, 4 and 6; assignment brief.
+- **Commits:** [19b9047](https://github.com/ffaiz01/AssignmentProject/commit/19b9047)
 - **Assistance:** Claude Code (Anthropic) was used to generate the application code.
 
 ## Milestone 3: Automated testing
@@ -34,6 +34,7 @@
 - **Problem found:** A bare Unix number was accepted as an expiry time although
   it states no timezone. The app now rejects it with 422.
 - **Not tested:** simultaneous requests and maximum text lengths.
+- **Commits:** [e122528](https://github.com/ffaiz01/AssignmentProject/commit/e122528)
 - **Assistance:** Claude Code (Anthropic) was used to generate the tests and the fix.
 
 ## Milestone 4: Containerisation
@@ -44,6 +45,7 @@
   readable after the container was replaced using the same named volume.
 - **Key decision:** The container runs as a non-root user that owns `/data`.
 - **Still to do:** publish to Docker Hub and run on the GCP VM.
+- **Commits:** [8b870ff](https://github.com/ffaiz01/AssignmentProject/commit/8b870ff)
 - **Assistance:** Claude Code (Anthropic) was used to generate these files.
 
 ## Milestone 5: Kubernetes deployment
@@ -55,4 +57,5 @@
   Pod should use the SQLite file at a time.
 - **Still to do:** deploy to GKE, replace the Pod, update to 1.1.0, collect
   evidence and clean up.
+- **Commits:** [ea72f5d](https://github.com/ffaiz01/AssignmentProject/commit/ea72f5d)
 - **Assistance:** Claude Code (Anthropic) was used to generate the manifests.
