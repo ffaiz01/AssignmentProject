@@ -1,0 +1,29 @@
+# Version control and local environments
+.git
+.gitignore
+.venv
+venv
+
+# Caches
+**/__pycache__
+**/*.py[cod]
+.pytest_cache
+
+# Real configuration and secrets
+**/.env
+**/.env.*
+!.env.example
+
+# SQLite databases and sidecar files
+**/*.db
+**/*.db-*
+data
+
+# Not needed at runtime
+tests
+docs
+k8s
+*.md
+requirements-dev.txt
+Dockerfile
+.dockerignore

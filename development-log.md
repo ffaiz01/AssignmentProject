@@ -35,3 +35,13 @@
   it states no timezone. The app now rejects it with 422.
 - **Not tested:** simultaneous requests and maximum text lengths.
 - **Assistance:** Claude Code (Anthropic) was used to generate the tests and the fix.
+
+## Milestone 4: Containerisation
+
+- **Date:** 2026-12-14
+- **Work completed:** Dockerfile, build exclusions and run instructions. The image
+  was built and run locally with Docker Desktop, and a stored post was still
+  readable after the container was replaced using the same named volume.
+- **Key decision:** The container runs as a non-root user that owns `/data`.
+- **Still to do:** publish to Docker Hub and run on the GCP VM.
+- **Assistance:** Claude Code (Anthropic) was used to generate these files.
