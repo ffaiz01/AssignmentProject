@@ -27,7 +27,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: piazza
-          image: DOCKERHUB_USERNAME/piazza-api:1.0.0
+          image: fareehafaiz/piazza-api:1.0.0
           ports:
             - name: http
               containerPort: 8000

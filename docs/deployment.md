@@ -42,7 +42,8 @@ other container may be using that port (`docker ps`).
 ```bash
 git clone https://github.com/your-github-username/your-repository.git piazza
 cd piazza
-docker build -t piazza-api:1.0.0 .
+docker pull fareehafaiz/piazza-api:1.0.0
+docker tag fareehafaiz/piazza-api:1.0.0 piazza-api:1.0.0
 ```
 
 Create the private settings file once. Git and Docker both ignore `.env`.
@@ -96,11 +97,14 @@ and the same post ID and content before and after.
 
 ## B. Publish to Docker Hub
 
+Version `1.0.0` was published on 14 December 2026. Do not rebuild and push that tag
+again, because its digest would change. These are the steps that publish a version.
+
 Create a public repository named `piazza-api` and a personal access token with
 Read & Write permission. Paste the token only at the hidden password prompt.
 
 ```bash
-DOCKERHUB_USERNAME=your-docker-id
+DOCKERHUB_USERNAME=fareehafaiz
 IMAGE="$DOCKERHUB_USERNAME/piazza-api"
 docker login --username "$DOCKERHUB_USERNAME"
 docker tag piazza-api:1.0.0 "$IMAGE:1.0.0"
@@ -120,11 +124,11 @@ read_post
 ```
 
 **Evidence:** the Docker Hub tags page and the full
-`your-docker-id/piazza-api@sha256:...` reference.
+`fareehafaiz/piazza-api@sha256:...` reference.
 
 | Used for | Tag | Digest |
 | --- | --- | --- |
-| VM and first GKE version | `1.0.0` | `sha256:TO_RECORD` |
+| VM and first GKE version | `1.0.0` | `sha256:6882708c2267717a499031118c98cb6ce8f544a42fe35090a627da7625530a34` |
 | Second GKE version | `1.1.0` | `sha256:TO_RECORD` |
 
 ## C. Deploy to GKE
@@ -156,7 +160,7 @@ Secret is in place: continue without recreating it. Never commit it as a manifes
 
 ### 3. Deploy
 
-In `k8s/deployment.yaml`, replace `DOCKERHUB_USERNAME` with your Docker ID, then:
+`k8s/deployment.yaml` already names the published image:
 
 ```bash
 kubectl apply -f k8s/
@@ -213,7 +217,7 @@ the signing secret is unchanged.
 
    ```bash
    git pull
-   DOCKERHUB_USERNAME=your-docker-id
+   DOCKERHUB_USERNAME=fareehafaiz
    IMAGE="$DOCKERHUB_USERNAME/piazza-api"
    docker build -t "$IMAGE:1.1.0" .
    docker push "$IMAGE:1.1.0"

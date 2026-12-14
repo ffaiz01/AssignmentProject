@@ -111,12 +111,12 @@ docker stop piazza
 docker rm piazza
 ```
 
-Published image: `DOCKERHUB_USERNAME/piazza-api:1.0.0`
+Published image: [`fareehafaiz/piazza-api:1.0.0`](https://hub.docker.com/r/fareehafaiz/piazza-api/tags)
+(`sha256:6882708c2267717a499031118c98cb6ce8f544a42fe35090a627da7625530a34`)
 
 ## Kubernetes
 
-Replace `DOCKERHUB_USERNAME` in `k8s/deployment.yaml`, connect `kubectl` to the
-cluster, and run these commands in bash. Create the Secret once and reuse it for updates.
+Connect `kubectl` to the cluster and run these commands in bash. Create the Secret once and reuse it for updates.
 
 ```bash
 kubectl create secret generic piazza-secret --from-literal=JWT_SECRET="$(openssl rand -hex 32)"

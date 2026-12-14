@@ -44,7 +44,8 @@
   was built and run locally with Docker Desktop, and a stored post was still
   readable after the container was replaced using the same named volume.
 - **Key decision:** The container runs as a non-root user that owns `/data`.
-- **Still to do:** publish to Docker Hub and run on the GCP VM.
+- **Published:** `fareehafaiz/piazza-api:1.0.0` on Docker Hub, 2026-12-14.
+- **Still to do:** run on the GCP VM.
 - **Commits:** [8b870ff](https://github.com/ffaiz01/AssignmentProject/commit/8b870ff)
 - **Assistance:** Claude Code (Anthropic) was used to generate these files.
 
