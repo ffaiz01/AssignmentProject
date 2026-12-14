@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Real configuration and secrets
+.env
+.env.*
+!.env.example
+
+# SQLite databases and sidecar files
+*.db
+*.db-*
+data/
