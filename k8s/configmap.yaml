@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: piazza-config
+  labels:
+    app: piazza
+data:
+  DATABASE_URL: sqlite:////data/piazza.db

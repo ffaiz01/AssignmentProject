@@ -45,3 +45,14 @@
 - **Key decision:** The container runs as a non-root user that owns `/data`.
 - **Still to do:** publish to Docker Hub and run on the GCP VM.
 - **Assistance:** Claude Code (Anthropic) was used to generate these files.
+
+## Milestone 5: Kubernetes deployment
+
+- **Date:** 2026-12-14 (manifests only)
+- **Work completed:** ConfigMap, PersistentVolumeClaim, Deployment and
+  LoadBalancer Service manifests. They have not been applied to a cluster yet.
+- **Key decision:** One replica with the `Recreate` strategy, because only one
+  Pod should use the SQLite file at a time.
+- **Still to do:** deploy to GKE, replace the Pod, update to 1.1.0, collect
+  evidence and clean up.
+- **Assistance:** Claude Code (Anthropic) was used to generate the manifests.
